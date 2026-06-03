@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sri Balaji Dental Care</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- DESIGN TOKENS --- */
+        :root {
+            --emerald: #04473C;
+            --emerald-light: #0a6b5a;
+            --gold: #D4AF37;
+            --gold-hover: #b5952f;
+            --bg-light: #F8F9FA;
+            --text-dark: #2C3E50;
+            --text-light: #666666;
+            --white: #FFFFFF;
+        }
+
+        /* --- GLOBAL --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; color: var(--text-dark); background-color: var(--bg-light); line-height: 1.6; }
+        h1, h2, h3, .logo { font-family: 'Playfair Display', serif; }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--gold);
+            color: var(--white);
+            padding: 14px 28px;
+            text-decoration: none;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-align: center;
+        }
+        .btn:hover { background-color: var(--gold-hover); }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            background-color: var(--white);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+        }
+        .logo { font-size: 1.5rem; color: var(--emerald); font-weight: 700; text-decoration: none; z-index: 1001; }
+        
+        .nav-links { display: flex; gap: 30px; align-items: center; transition: all 0.4s ease; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 600; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--emerald); }
+
+        /* Hamburger Icon (Hidden on Desktop) */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            z-index: 1001;
+        }
+        .hamburger span {
+            width: 25px; height: 3px;
+            background-color: var(--emerald);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(4, 71, 60, 0.8), rgba(4, 71, 60, 0.9)), url('https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1920&q=80') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+        .hero h1 { font-size: 4rem; margin-bottom: 20px; max-width: 800px; line-height: 1.2; }
+        .hero p { font-size: 1.2rem; margin-bottom: 40px; max-width: 600px; font-weight: 300; }
+
+        /* --- LAYOUT UTILITIES --- */
+        .section-padding { padding: 100px 5%; }
+        .container { max-width: 1200px; margin: auto; }
+        .section-title { text-align: center; font-size: 2.5rem; color: var(--emerald); margin-bottom: 60px; }
+
+        /* --- SERVICES & REVIEWS --- */
+        .services-grid, .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        
+        .service-card {
+            background: var(--white); padding: 40px 30px; border-radius: 8px; text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03); transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .service-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(4, 71, 60, 0.1); }
+        .service-card h3 { color: var(--emerald); font-size: 1.5rem; margin-bottom: 15px; }
+        .service-card p { color: var(--text-light); font-size: 0.95rem; }
+
+        .reviews-section { background-color: var(--white); }
+        .review-card { padding: 30px; border-left: 4px solid var(--gold); background: var(--bg-light); }
+        .stars { color: var(--gold); margin-bottom: 10px; font-size: 1.2rem; }
+        .review-text { font-style: italic; color: var(--text-dark); margin-bottom: 15px; }
+        .reviewer { font-weight: 600; color: var(--emerald); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- CONTACT & BOOKING --- */
+        .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; background: var(--white); padding: 50px; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.05); }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--emerald); }
+        .form-group input, .form-group select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-family: 'Inter', sans-serif; }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--emerald); }
+        
+        .location-info h3 { color: var(--emerald); margin-bottom: 15px; font-size: 1.8rem; }
+        .location-info p { margin-bottom: 25px; color: var(--text-light); }
+        
+        .map-container iframe { width: 100%; height: 250px; border: none; border-radius: 8px; filter: grayscale(100%) opacity(90%); transition: filter 0.3s; }
+        .map-container iframe:hover { filter: grayscale(0%) opacity(100%); }
+
+        footer { background-color: var(--emerald); color: var(--white); text-align: center; padding: 30px 20px; }
+
+        /* =========================================
+           MOBILE RESPONSIVENESS
+           ========================================= */
+        @media (max-width: 768px) {
+            /* Navbar Mobile Styles */
+            .hamburger { display: flex; }
+            
+            .nav-links {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background-color: var(--white);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 40px;
+                transform: translateY(-100%); /* Hides menu off-screen */
+                opacity: 0;
+                visibility: hidden;
+            }
+
+            .nav-links.active {
+                transform: translateY(0); /* Slides menu down */
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .nav-links a { font-size: 1.5rem; }
+
+            /* Hamburger Animation to "X" */
+            .hamburger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+            .hamburger.active span:nth-child(2) { opacity: 0; }
+            .hamburger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+            /* Scaling Down Elements for Mobile */
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1rem; padding: 0 15px; }
+            .section-padding { padding: 60px 5%; }
+            .section-title { font-size: 2rem; margin-bottom: 40px; }
+            
+            .contact-wrapper { grid-template-columns: 1fr; padding: 30px 20px; gap: 40px; }
+            .location-info { order: -1; } /* Moves map/location ABOVE the form on mobile */
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">Sri Balaji Dental Care</a>
+        
+        <div class="nav-links" id="navLinks">
+            <a href="#services">Services</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#contact">Contact</a>
+            <a href="#contact" class="btn">Book Now</a>
+        </div>
+
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Uncompromising Comfort. Exceptional Care.</h1>
+        <p>Experience world-class dentistry in a serene, luxurious environment designed entirely around your well-being.</p>
+        <a href="#contact" class="btn">Schedule Your Visit</a>
+    </header>
+
+    <section id="services" class="section-padding container">
+        <h2 class="section-title">Our Expertise</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>To be Listed</h3>
+                <p>to be listed after confirming from the clinic.</p>
+            </div>
+            <div class="service-card">
+                <h3>To be Listed</h3>
+                <p>to be listed after confirming from the clinic.</p>
+            </div>
+           <div class="service-card">
+                <h3>To be Listed</h3>
+                <p>to be listed after confirming from the clinic.</p>
+            </div>
+            <div class="service-card">
+                <h3>To be Listed</h3>
+                <p>to be listed after confirming from the clinic.</p>
+            </div>
+            <div class="service-card">
+                <h3>To be Listed</h3>
+                <p>to be listed after confirming from the clinic.</p>
+            </div>
+            <div class="service-card">
+                <h3>To be Listed</h3>
+                <p>to be listed after confirming from the clinic.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="section-padding reviews-section">
+        <div class="container">
+            <section id="reviews" class="section-padding reviews-section">
+        <div class="container">
+            <!-- Elfsight Google Reviews | Untitled Google Reviews -->
+             <script src="https://elfsightcdn.com/platform.js" async></script>
+             <div class="elfsight-app-3065730a-f918-4fc7-96ee-ac85ec6b4cc3" data-elfsight-app-lazy></div>
+        </div>
+    </section>
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding container">
+        <h2 class="section-title">Book Your Appointment</h2>
+        <div class="contact-wrapper">
+            
+            <div class="form-container">
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" required placeholder="Ram Kumar">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" required placeholder="+91 1234567890">
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Service of Interest</label>
+                        <select id="service" required>
+                            <option value="">Select a service...</option>
+                            <option value="general">General Care</option>
+                            <option value="cosmetic">Cosmetic Whitening</option>
+                            <option value="ortho">Clear Aligners</option>
+                            <option value="other">Consultation / Other</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">Request Appointment</button>
+                </form>
+            </div>
+
+            <div class="location-info">
+                <h3>Visit Our Clinic</h3>
+                <p><strong>Address:</strong><br>E 362, behind Bharat petrol pump, Pakri Ka Pul, sector I,<br>LDA Colony, Lucknow, Uttar Pradesh 226012</p>
+                <p><strong>Hours:</strong><br>Monday - Friday & Sunday: 10:00 AM - 2:00 PM & 5:00 PM - 9:00 PM<br>Saturday: Closed</p>
+                
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7122.55333325267!2d80.91458526847775!3d26.7993179!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399bfda759b0ce79%3A0x6423c5d16fa9468a!2sSri%20Balaji%20Dental%20Care!5e0!3m2!1sen!2sin!4v1780478003723!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Sri Balaji Dental Care. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // --- Mobile Menu Toggle Logic ---
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        const navItems = document.querySelectorAll('.nav-links a');
+
+        // Toggle menu open/close on hamburger click
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu automatically when a link is clicked
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // --- Form Submission Logic ---
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you! Your appointment request has been sent. We will contact you shortly.');
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>
